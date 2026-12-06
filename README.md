@@ -1,6 +1,6 @@
 # MediGuide
 
-MediGuide is a responsive, browser-based medicine information guide that works on desktop and mobile browsers. Use the English/Urdu toggle to change the interface and medicine guidance; Urdu uses a right-to-left layout. Search uses the bundled `medicines.json` file, so names and searches are not sent to an API. Photo lookup only checks whether a supported medicine name appears in the image filename; it does not perform OCR or upload the image.
+MediGuide is a responsive medicine information guide that works on desktop and mobile browsers. Use the English/Urdu toggle to change the interface and medicine guidance; Urdu uses a right-to-left layout. Search checks the bundled `medicines.json` guide first. For names without a detailed local entry, the search is sent to the `/api/search` backend, which looks up US drug labels through openFDA. The online database may not cover every medicine or country. Photo lookup only checks whether a supported medicine name appears in the image filename; it does not perform OCR or upload the image.
 
 ## Run locally
 
@@ -11,6 +11,23 @@ python server.py
 ```
 
 Open <http://localhost:8000>. The server also reads the `PORT` environment variable when provided by a hosting platform.
+
+## Deploy the backend to AWS
+
+The backend and website are served together by one AWS Elastic Beanstalk Python environment. The search page uses `/api/search` on that same server; static GitHub Pages hosting continues to use its browser-based fallback.
+
+1. Install and configure the AWS CLI and Elastic Beanstalk CLI, and make sure your AWS account has permission to create Elastic Beanstalk resources.
+2. From this project folder, initialize and deploy (replace the region with one available to you):
+
+```powershell
+python -m pip install awsebcli
+aws configure
+eb init -p python-3.12 mediguide --region us-east-1
+eb create mediguide-prod
+eb open
+```
+
+For later updates, run `eb deploy`. Elastic Beanstalk provisions AWS resources that may incur charges; review the estimate in your AWS account before creating the environment. The server needs outbound HTTPS access to `api.fda.gov` for searches not found in the bundled medicine list.
 
 ## GitHub Pages
 

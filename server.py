@@ -3,19 +3,131 @@ import os
 import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.error import HTTPError
+from urllib.parse import parse_qs, urlencode, urlparse
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
 with (ROOT / "medicines.json").open(encoding="utf-8") as data_file:
     MEDICINE_DATA = json.load(data_file)
 MEDICINES = MEDICINE_DATA["medicines"]
 ALIASES = MEDICINE_DATA["aliases"]
+CURATED_NAMES = MEDICINE_DATA.get("curatedNames", [])
+OPENFDA_CACHE = {}
+OPENFDA_USER_AGENT = "MediGuide-Educational-Search/1.0"
+
+
+def normalize_medicine_name(value):
+    return re.sub(r"[^a-z]", "", str(value).lower())
+
+
+def make_curated_result(name):
+    return {
+        "valid": True,
+        "name": name,
+        "generic": name,
+        "category": "Curated medicine name",
+        "rx": "Check local prescription status",
+        "formula": "",
+        "formulaNote": "Educational name-only entry",
+        "uses": [],
+        "advantages": [],
+        "disadvantages": [],
+        "warnings": ["Availability, strength and approved use vary by country. Consult a pharmacist or qualified healthcare professional."]
+    }
 
 
 def find_medicine(term):
-    key = re.sub(r"[^a-z]", "", term.lower())
+    key = re.sub(r"\d+\s*(?:mg|mcg|g|ml|tablets?|capsules?|syrups?|solutions?)?", "", str(term).lower())
+    key = normalize_medicine_name(key)
+    if not key:
+        return None
+
     key = ALIASES.get(key, key)
-    return MEDICINES.get(key)
+    if key in MEDICINES:
+        return MEDICINES[key]
+
+    if len(key) < 3:
+        return None
+
+    for medicine_key, medicine in MEDICINES.items():
+        searchable = [
+            medicine_key,
+            medicine.get("name", ""),
+            medicine.get("generic", ""),
+        ]
+        if any(re.sub(r"[^a-z]", "", str(value).lower()).startswith(key) for value in searchable):
+            return medicine
+
+    for alias, medicine_key in ALIASES.items():
+        if alias.startswith(key):
+            return MEDICINES.get(medicine_key)
+
+    for medicine_name in CURATED_NAMES:
+        normalized_name = normalize_medicine_name(medicine_name)
+        if normalized_name == key:
+            return make_curated_result(medicine_name)
+
+    if len(key) >= 3:
+        for medicine_name in CURATED_NAMES:
+            normalized_name = normalize_medicine_name(medicine_name)
+            if normalized_name.startswith(key):
+                return make_curated_result(medicine_name)
+
+    return None
+
+
+def normalize_openfda_name(value):
+    if isinstance(value, list):
+        return next((str(item).strip() for item in value if str(item).strip()), "")
+    return str(value).strip()
+
+
+def search_openfda(term):
+    key = re.sub(r"\d+\s*(?:mg|mcg|g|ml|tablets?|capsules?|syrups?|solutions?)?", "", str(term).lower())
+    key = re.sub(r"[^a-z0-9\s]", " ", key).strip()
+    if len(key) < 2:
+        return None
+    if key in OPENFDA_CACHE:
+        return OPENFDA_CACHE[key]
+
+    search = "openfda.brand_name:{0} openfda.generic_name:{0}".format(key.replace(" ", "+"))
+    url = "https://api.fda.gov/drug/label.json?" + urlencode({"search": search, "limit": 10})
+    request = Request(url, headers={"User-Agent": OPENFDA_USER_AGENT})
+    try:
+        with urlopen(request, timeout=8) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except HTTPError as error:
+        if error.code == 404:
+            OPENFDA_CACHE[key] = None
+            return None
+        raise
+
+    for result in payload.get("results", []):
+        openfda = result.get("openfda", {})
+        brand_name = normalize_openfda_name(openfda.get("brand_name"))
+        generic_name = normalize_openfda_name(openfda.get("generic_name"))
+        dosage_forms = openfda.get("dosage_form", [])
+        name = brand_name or generic_name
+        if not name:
+            continue
+        data = {
+            "valid": True,
+            "name": name,
+            "generic": generic_name or "Not listed by openFDA",
+            "category": "Dosage form: " + (", ".join(dosage_forms[:3]) if dosage_forms else "Not listed"),
+            "rx": "Check local prescription status",
+            "formula": "",
+            "formulaNote": "Source: openFDA US drug labeling database",
+            "uses": [],
+            "advantages": [],
+            "disadvantages": [],
+            "warnings": ["Medication availability and labeling vary by country. Consult a pharmacist or qualified healthcare professional."]
+        }
+        OPENFDA_CACHE[key] = data
+        return data
+    OPENFDA_CACHE[key] = None
+    return None
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -32,7 +144,14 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         if parsed.path == "/api/search":
             query = parse_qs(parsed.query).get("q", [""])[0]
-            data = find_medicine(query)
+            try:
+                data = find_medicine(query)
+                if not data:
+                    data = search_openfda(query)
+            except (HTTPError, OSError, TimeoutError, json.JSONDecodeError, UnicodeError) as error:
+                self.log_error("Live medicine search failed: %s", error)
+                self.send_json(502, {"valid": False, "message": "Live medicine search is temporarily unavailable. Please try again."})
+                return
             if data:
                 self.send_json(200, data)
             else:

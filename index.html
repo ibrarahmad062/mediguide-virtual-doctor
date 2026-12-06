@@ -177,7 +177,7 @@
       en: {
         navSearch:"Medicine search", navSafety:"Safety guide", navConsult:"Virtual consultation",
         eyebrow:"Trusted medicine information", headline:"Know your medicine before you take it.",
-        lead:"Search a medicine name to view general uses, safety information and key details. Your search stays on this device.",
+        lead:"Search our guide first. If a medicine is not listed, its name is sent to the online drug-label database for a live lookup.",
         verified:"Verified guide", practical:"Clear & practical", searchByName:"Search by name",
         uploadPhoto:"Upload a photo", placeholder:"Enter medicine name...", medicineName:"Medicine name",
         searchMedicine:"Search medicine", choosePhoto:"Choose photo", remove:"Remove", popular:"Popular:",
@@ -196,7 +196,7 @@
       ur: {
         navSearch:"دوا تلاش کریں", navSafety:"حفاظتی رہنمائی", navConsult:"آن لائن مشورہ",
         eyebrow:"ادویات کی قابلِ اعتماد معلومات", headline:"دوا استعمال کرنے سے پہلے اس کے بارے میں جانیں۔",
-        lead:"دوا کا نام تلاش کریں اور اس کے استعمال، حفاظتی معلومات اور اہم تفصیلات دیکھیں۔ آپ کی تلاش اسی ڈیوائس پر رہتی ہے۔",
+        lead:"پہلے ہماری فہرست میں دوا تلاش کریں۔ اگر دوا موجود نہ ہو تو براہِ راست آن لائن دوا کے ڈیٹا بیس سے تلاش کی جائے گی۔",
         verified:"مستند رہنمائی", practical:"واضح اور آسان", searchByName:"نام سے تلاش کریں",
         uploadPhoto:"تصویر منتخب کریں", placeholder:"دوا کا نام لکھیں...", medicineName:"دوا کا نام",
         searchMedicine:"دوا تلاش کریں", choosePhoto:"تصویر چنیں", remove:"ہٹائیں", popular:"عام ادویات:",
@@ -325,8 +325,96 @@
     }
 
     function findMedicine(term, data) {
-      const key = String(term).toLowerCase().replace(/[^a-z]/g, "");
-      return data.medicines[data.aliases[key] || key];
+      const key = String(term).toLowerCase()
+        .replace(/\d+\s*(?:mg|mcg|g|ml|tablets?|capsules?|syrups?|solutions?)?/g, "")
+        .replace(/[^a-z]/g, "");
+      if (!key) return null;
+
+      const resolvedKey = data.aliases[key] || key;
+      if (data.medicines[resolvedKey]) return data.medicines[resolvedKey];
+      if (key.length < 3) return null;
+
+      const medicineEntry = Object.entries(data.medicines).find(([medicineKey, medicine]) =>
+        [medicineKey, medicine.name, medicine.generic].some(value =>
+          String(value || "").toLowerCase().replace(/[^a-z]/g, "").startsWith(key)
+        )
+      );
+      if (medicineEntry) return medicineEntry[1];
+
+      const aliasEntry = Object.entries(data.aliases).find(([alias]) => alias.startsWith(key));
+      if (aliasEntry) return data.medicines[aliasEntry[1]];
+
+      const curatedName = (data.curatedNames || []).find(name =>
+        name.toLowerCase().replace(/[^a-z]/g, "") === key
+      );
+      if (curatedName) return makeCuratedResult(curatedName);
+
+      if (key.length >= 3) {
+        const partialName = (data.curatedNames || []).find(name =>
+          name.toLowerCase().replace(/[^a-z]/g, "").startsWith(key)
+        );
+        if (partialName) return makeCuratedResult(partialName);
+      }
+      return null;
+    }
+
+    function makeCuratedResult(name) {
+      return {
+        valid: true,
+        name,
+        generic: name,
+        category: "Curated medicine name",
+        rx: "Check local prescription status",
+        formula: "",
+        formulaNote: "Educational name-only entry",
+        uses: [],
+        advantages: [],
+        disadvantages: [],
+        warnings: ["Availability, strength and approved use vary by country. Consult a pharmacist or qualified healthcare professional."]
+      };
+    }
+
+    async function searchOpenFDA(term) {
+      const response = await fetch(`/api/search?q=${encodeURIComponent(term)}`);
+      if (response.status === 404) return searchOpenFDADirect(term);
+      if (!response.ok) throw new Error("Medicine search request failed.");
+      const medicine = await response.json();
+      return medicine.valid ? medicine : null;
+    }
+
+    async function searchOpenFDADirect(term) {
+      const key = String(term).toLowerCase()
+        .replace(/\d+\s*(?:mg|mcg|g|ml|tablets?|capsules?|syrups?|solutions?)?/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .trim();
+      if (key.length < 2) return null;
+
+      const search = `openfda.brand_name:"${key}" openfda.generic_name:"${key}"`;
+      const response = await fetch(`https://api.fda.gov/drug/label.json?${new URLSearchParams({ search, limit: "10" })}`);
+      if (!response.ok) return null;
+      const payload = await response.json();
+      const result = (payload.results || []).find(item => item.openfda);
+      if (!result) return null;
+
+      const openfda = result.openfda;
+      const first = values => Array.isArray(values) && values.length ? values[0] : "";
+      const name = first(openfda.brand_name) || first(openfda.generic_name);
+      if (!name) return null;
+      const generic = first(openfda.generic_name) || "Not listed by openFDA";
+      const forms = openfda.dosage_form || [];
+      return {
+        valid: true,
+        name,
+        generic,
+        category: `Dosage form: ${forms.length ? forms.slice(0, 3).join(", ") : "Not listed"}`,
+        rx: "Check local prescription status",
+        formula: "",
+        formulaNote: "Source: openFDA US drug labeling database",
+        uses: [],
+        advantages: [],
+        disadvantages: [],
+        warnings: ["Medication availability and labeling vary by country. Consult a pharmacist or qualified healthcare professional."]
+      };
     }
 
     function formatFormula(text) {
@@ -391,9 +479,11 @@
       status.innerHTML = '<span class="spinner"></span>' + t("searching");
       try {
         const data = await loadMedicineData();
-        const key = String(term).toLowerCase().replace(/[^a-z]/g, "");
-        const medicineKey = data.aliases[key] || key;
-        const medicine = data.medicines[medicineKey];
+        let medicine = findMedicine(term, data);
+        if (!medicine) medicine = await searchOpenFDA(term);
+        const medicineKey = medicine
+          ? Object.keys(data.medicines).find(key => data.medicines[key] === medicine)
+          : null;
         render(medicine ? { ...medicine, medicineKey } : { valid:false, messageKey:"notFound" });
         setStatus("");
       } catch (error) {
