@@ -61,7 +61,54 @@
     "Xylometazoline",
     "Yellow fever vaccine",
     "Zidovudine", "Zinc sulfate", "Zoledronic acid", "Zolpidem", "Zonisamide", "Zopiclone",
-    "Zuclopenthixol"
+    "Zuclopenthixol",
+    "Acamprosate", "Acarbose", "Aceclofenac", "Acetylsalicylic acid", "Agomelatine", "Alectinib",
+    "Alfuzosin", "Amiloride", "Aminophylline", "Anagrelide", "Apomorphine", "Aprepitant",
+    "Armodafinil", "Artesunate", "Ascorbic acid", "Atazanavir", "Atomoxetine", "Avanafil",
+    "Bacitracin", "Bendroflumethiazide", "Benztropine", "Betaxolol", "Bicalutamide", "Brivaracetam",
+    "Bromazepam", "Bromocriptine", "Bortezomib", "Bosentan", "Brinzolamide", "Calcitonin",
+    "Canagliflozin", "Carbimazole", "Cefepime", "Cefoperazone", "Cefotetan", "Chlorambucil",
+    "Chlordiazepoxide", "Chlorthalidone", "Cinacalcet", "Ciprofloxacin", "Cisplatin", "Clomipramine",
+    "Clozapine", "Dabrafenib", "Danazol", "Dantrolene", "Darunavir", "Deferasirox",
+    "Desmopressin", "Dexmedetomidine", "Dihydrocodeine", "Dipyridamole", "Dobutamine", "Dopamine",
+    "Efavirenz", "Eltrombopag", "Erythropoietin", "Etoricoxib", "Everolimus", "Exemestane",
+    "Factor VIII", "Fidaxomicin", "Filgrastim", "Flecainide", "Fluvoxamine", "Fondaparinux",
+    "Formoterol", "Fosfomycin", "Fosphenytoin", "Fulvestrant", "Gefitinib", "Glatiramer acetate",
+    "Goserelin", "Guanfacine", "Hydroxyurea", "Ibandronate", "Idarubicin", "Iloprost",
+    "Imiquimod", "Indacaterol", "Insulin glargine", "Isotretinoin", "Lacosamide", "Lanreotide",
+    "Lenvatinib", "Leuprolide", "Levocetirizine", "Levodopa", "Linagliptin", "Liraglutide",
+    "Mannitol", "Mebendazole", "Mefenamic acid", "Mesalazine", "Metaxalone", "Methimazole",
+    "Midazolam", "Milrinone", "Minocycline", "Misoprostol", "Modafinil", "Naloxone",
+    "Naltrexone", "Nateglinide", "Nicorandil", "Nimodipine", "Olopatadine", "Omalizumab",
+    "Palbociclib", "Paliperidone", "Pancreatin", "Pazopanib", "Pemetrexed", "Pentoxifylline",
+    "Pirfenidone", "Posaconazole", "Pramipexole", "Pravastatin", "Probenecid", "Quinine sulfate",
+    "Raloxifene", "Raltegravir", "Ranolazine", "Regorafenib", "Repaglinide", "Ribavirin",
+    "Rifaximin", "Riluzole", "Risedronate", "Rituximab", "Ruxolitinib", "Saxagliptin",
+    "Selegiline", "Sevelamer", "Sorafenib", "Sotalol", "Sulindac", "Terazosin",
+    "Ticagrelor", "Tigecycline", "Tiotropium", "Tobramycin", "Tolterodine", "Topiramate",
+    "Trabectedin", "Ustekinumab", "Vandetanib", "Vemurafenib", "Vinblastine", "Vincristine",
+    "Warfarin sodium", "Zafirlukast", "Zanamivir", "Ziprasidone",
+    "Abemaciclib", "Abatacept", "Acalabrutinib", "Acitretin", "Afatinib", "Aliskiren",
+    "Ambrisentan", "Amifostine", "Amisulpride", "Anakinra", "Anidulafungin", "Apixaban",
+    "Argatroban", "Asparaginase", "Atovaquone", "Avatrombopag", "Azelastine", "Aztreonam",
+    "Belimumab", "Benralizumab", "Bexarotene", "Bleomycin", "Blinatumomab", "Brimonidine tartrate",
+    "Cabergoline", "Cabozantinib", "Cangrelor", "Carfilzomib", "Caspofungin", "Cefiderocol",
+    "Cefditoren", "Cefotiam", "Ceritinib", "Cetuximab", "Chlorhexidine", "Ciclesonide",
+    "Cinnarizine", "Cladribine", "Crizotinib", "Darbepoetin alfa", "Darolutamide", "Deferiprone",
+    "Denosumab", "Desflurane", "Dihydroergotamine", "Dinoprostone", "Edoxaban", "Elbasvir",
+    "Elotuzumab", "Enzalutamide", "Eptifibatide", "Eribulin", "Eslicarbazepine", "Etravirine",
+    "Fedratinib", "Fingolimod", "Fludarabine", "Flumazenil", "Flupentixol", "Fluphenazine",
+    "Fosaprepitant", "Frovatriptan", "Gemtuzumab", "Glecaprevir", "Golimumab", "Guselkumab",
+    "Ibrutinib", "Idelalisib", "Ifosfamide", "Infliximab", "Ipilimumab", "Ixazomib",
+    "Lapatinib", "Lefamulin", "Lenalidomide", "Letermovir", "Levamisole", "Lixisenatide",
+    "Maraviroc", "Mecobalamin", "Mepolizumab", "Mercaptopurine", "Methoxsalen", "Mitomycin",
+    "Mitoxantrone", "Mometasone", "Nelarabine", "Neratinib", "Netupitant", "Nilotinib",
+    "Nintedanib", "Niraparib", "Obinutuzumab", "Ofatumumab", "Osimertinib", "Oxaliplatin",
+    "Panitumumab", "Pegfilgrastim", "Plerixafor", "Ponatinib", "Pralatrexate", "Ramucirumab",
+    "Romiplostim", "Sarilumab", "Secukinumab", "Selinexor", "Simeprevir", "Siponimod",
+    "Sonidegib", "Sunitinib", "Talazoparib", "Teriflunomide", "Ticlopidine", "Tofacitinib",
+    "Tocilizumab", "Upadacitinib", "Valganciclovir", "Venetoclax", "Vildagliptin", "Vismodegib",
+    "Zanubrutinib", "Ziv-aflibercept"
   ],
   "aliases": {
     "panadol": "paracetamol",
@@ -88,6 +135,7 @@
       "uses": ["Mild to moderate pain", "Headache and toothache", "Fever and flu symptoms"],
       "advantages": ["Gentle on the stomach", "Low-cost and widely available", "Suitable for many age groups with guidance"],
       "disadvantages": ["Overdose can cause serious liver damage", "Does not reduce inflammation", "Rare allergic skin reactions"],
+      "sideEffects": ["Rare allergic skin reactions", "Liver injury can occur with overdose"],
       "warnings": ["Do not combine with other products containing paracetamol", "Ask a doctor before use with liver disease or regular alcohol use"]
     },
     "ibuprofen": {
@@ -101,6 +149,7 @@
       "uses": ["Pain and menstrual cramps", "Fever", "Inflammation and joint pain"],
       "advantages": ["Reduces inflammation as well as pain", "Fast acting", "Useful for muscle and joint pain"],
       "disadvantages": ["May irritate the stomach or cause ulcers", "Can raise blood pressure", "May affect kidney function"],
+      "sideEffects": ["Stomach irritation or ulcers", "Increased blood pressure", "Kidney problems"],
       "warnings": ["Take only as directed and preferably with food", "Avoid with aspirin or other NSAIDs unless advised", "Ask a doctor if you have heart, kidney or stomach conditions"]
     },
     "cetirizine": {
@@ -114,6 +163,7 @@
       "uses": ["Hay fever and seasonal allergies", "Sneezing and runny nose", "Itchy skin and hives"],
       "advantages": ["Usually taken once daily", "Long-lasting allergy relief", "Less drowsy than older antihistamines"],
       "disadvantages": ["Can cause drowsiness in some people", "Dry mouth or headache", "May need dose adjustment in kidney disease"],
+      "sideEffects": ["Drowsiness", "Dry mouth", "Headache"],
       "warnings": ["Be careful before driving until you know its effects", "Ask a doctor before use during pregnancy or for young children"]
     },
     "omeprazole": {
@@ -127,6 +177,7 @@
       "uses": ["Acid reflux and heartburn", "Stomach and duodenal ulcers", "Long-term acid-related conditions"],
       "advantages": ["Strong, long-lasting acid reduction", "Helps ulcers heal", "Usually taken once daily"],
       "disadvantages": ["Headache or nausea", "May affect nutrient absorption", "Long-term use requires medical review"],
+      "sideEffects": ["Headache", "Nausea"],
       "warnings": ["Use for the shortest effective period", "Seek help for bleeding, weight loss or trouble swallowing", "Ask a doctor before use during pregnancy"]
     },
     "amoxicillin": {
@@ -140,6 +191,7 @@
       "uses": ["Certain bacterial ear, throat and sinus infections", "Urinary tract infections", "Some chest infections"],
       "advantages": ["Effective against many bacteria", "Available in several forms", "Widely used in bacterial infections"],
       "disadvantages": ["May cause diarrhea or rash", "Can trigger severe allergic reactions", "Not effective against viruses"],
+      "sideEffects": ["Diarrhea", "Rash", "Serious allergic reactions"],
       "warnings": ["Complete only a doctor's prescribed course", "Do not use if allergic to penicillin", "Seek urgent help for facial swelling or breathing difficulty"]
     }
   }

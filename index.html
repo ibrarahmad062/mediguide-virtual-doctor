@@ -192,7 +192,16 @@
         photoNote:"Choose a clear, close-up photo of medicine packaging. Text is read on this device; the image is not uploaded. Confirm the result with a pharmacist.",
         disclaimer:"MediGuide provides general educational information only and does not replace a doctor or pharmacist. It is not a diagnosis or prescription. Ask a healthcare professional before use, especially for children, pregnancy or existing medical conditions.",
         formula:"Molecular formula", uses:"What it is used for", advantages:"Advantages",
-        disadvantages:"Disadvantages & side effects", warnings:"Important safety information",
+        disadvantages:"Disadvantages", sideEffects:"Potential side effects", warnings:"Important safety information",
+        notListed:"Not listed in the source checked.",
+        benefitsVary:"Benefits depend on the condition and person; see the labeled uses above.",
+        formulaUnavailable:"Formula lookup is unavailable; other medicine details are shown.",
+        formulaSourceNote:"Formula source: PubChem.",
+        formulaNotFoundNote:"No molecular formula found in PubChem. Combination medicines may not have a single formula.",
+        formulaLookupErrorNote:"Formula lookup unavailable.",
+        formulaNotAvailable:"Not available",
+        liveDetailsUnavailable:"Live drug-label details are unavailable; showing the listed medicine entry.",
+        liveDataUnavailable:"Live drug-label and formula lookups are unavailable; showing the listed medicine entry.",
         general:"General information", empty:"Please enter a medicine name.",
         notFound:"No matching medicine found. Try another name.",
         loadError:"Medicine information could not be loaded. Check your connection and try again.",
@@ -212,7 +221,16 @@
         photoNote:"دوا کے پیکٹ کی صاف اور قریب سے تصویر لیں۔ متن اسی ڈیوائس پر پڑھا جائے گا؛ تصویر اپ لوڈ نہیں ہوگی۔ نتیجے کی فارماسسٹ سے تصدیق کریں۔",
         disclaimer:"MediGuide صرف عام تعلیمی معلومات فراہم کرتا ہے، یہ ڈاکٹر یا فارماسسٹ کا متبادل نہیں۔ یہ تشخیص یا نسخہ نہیں ہے۔ استعمال سے پہلے طبی ماہر سے مشورہ کریں، خصوصاً بچوں، حمل یا کسی بیماری کی صورت میں۔",
         formula:"کیمیائی فارمولا", uses:"یہ دوا کن کاموں کے لیے ہے", advantages:"فوائد",
-        disadvantages:"نقصانات اور مضر اثرات", warnings:"اہم حفاظتی معلومات",
+        disadvantages:"نقصانات", sideEffects:"ممکنہ مضر اثرات", warnings:"اہم حفاظتی معلومات",
+        notListed:"دیکھے گئے ماخذ میں یہ معلومات موجود نہیں۔",
+        benefitsVary:"فائدہ بیماری اور فرد کے مطابق بدلتا ہے؛ اوپر درج منظور شدہ استعمال دیکھیں۔",
+        formulaUnavailable:"فارمولا تلاش نہیں ہو سکا؛ دوا کی دوسری معلومات دستیاب ہیں۔",
+        formulaSourceNote:"فارمولے کا ماخذ: PubChem۔",
+        formulaNotFoundNote:"PubChem میں سالماتی فارمولا نہیں ملا۔ مرکب دوا کا ایک فارمولا نہیں بھی ہو سکتا۔",
+        formulaLookupErrorNote:"فارمولا تلاش نہیں ہو سکا۔",
+        formulaNotAvailable:"دستیاب نہیں",
+        liveDetailsUnavailable:"آن لائن دوا کے لیبل کی معلومات دستیاب نہیں؛ فہرست میں موجود دوا دکھائی جا رہی ہے۔",
+        liveDataUnavailable:"آن لائن لیبل اور فارمولا کی معلومات دستیاب نہیں؛ فہرست میں موجود دوا دکھائی جا رہی ہے۔",
         general:"عام معلومات", empty:"براہِ کرم دوا کا نام لکھیں۔",
         notFound:"یہ دوا نہیں ملی۔ کوئی دوسرا نام تلاش کریں۔",
         loadError:"دوا کی معلومات لوڈ نہیں ہو سکیں۔ انٹرنیٹ چیک کرکے دوبارہ کوشش کریں۔",
@@ -231,6 +249,7 @@
         uses:["ہلکے سے درمیانے درد کے لیے","سر درد اور دانت کے درد کے لیے","بخار اور فلو کی علامات کے لیے"],
         advantages:["معدے پر نسبتاً نرم اثر","کم قیمت اور عام دستیابی","ماہر کے مشورے سے کئی عمر کے افراد کے لیے موزوں"],
         disadvantages:["زیادہ مقدار جگر کو شدید نقصان پہنچا سکتی ہے","سوزش کم نہیں کرتی","جلد پر الرجی کا امکان کم مگر موجود ہے"],
+        sideEffects:["جلد پر الرجی کے نایاب ردعمل","زیادہ مقدار سے جگر کو نقصان ہو سکتا ہے"],
         warnings:["پیراسیٹامول والی دوسری ادویات کے ساتھ استعمال نہ کریں","جگر کی بیماری یا باقاعدہ الکحل کے استعمال کی صورت میں پہلے ڈاکٹر سے پوچھیں"]
       },
       ibuprofen: {
@@ -239,6 +258,7 @@
         uses:["درد اور ماہواری کے درد کے لیے","بخار کے لیے","سوزش اور جوڑوں کے درد کے لیے"],
         advantages:["درد کے ساتھ سوزش بھی کم کرتی ہے","اثر نسبتاً جلد شروع ہوتا ہے","پٹھوں اور جوڑوں کے درد میں مفید"],
         disadvantages:["معدے میں جلن یا السر ہو سکتا ہے","بلڈ پریشر بڑھ سکتا ہے","گردوں پر اثر پڑ سکتا ہے"],
+        sideEffects:["معدے میں جلن یا السر","بلڈ پریشر میں اضافہ","گردوں کے مسائل"],
         warnings:["صرف ہدایت کے مطابق لیں، بہتر ہے کھانے کے ساتھ","ڈاکٹر کے مشورے کے بغیر اسپرین یا دوسری NSAID ادویات کے ساتھ نہ لیں","دل، گردے یا معدے کی بیماری ہو تو ڈاکٹر سے مشورہ کریں"]
       },
       cetirizine: {
@@ -247,6 +267,7 @@
         uses:["موسمی الرجی اور ہی فیور کے لیے","چھینک اور ناک بہنے کے لیے","جلد کی خارش اور چھپاکی کے لیے"],
         advantages:["عموماً روزانہ ایک بار لی جاتی ہے","الرجی سے دیرپا آرام","پرانے اینٹی ہسٹامین کے مقابلے میں کم غنودگی"],
         disadvantages:["کچھ لوگوں کو غنودگی ہو سکتی ہے","منہ خشک یا سر درد ہو سکتا ہے","گردوں کی بیماری میں خوراک بدلنے کی ضرورت ہو سکتی ہے"],
+        sideEffects:["غنودگی","منہ خشک ہونا","سر درد"],
         warnings:["گاڑی چلانے سے پہلے دیکھیں کہ دوا آپ پر کیا اثر کرتی ہے","حمل یا چھوٹے بچوں کے لیے استعمال سے پہلے ڈاکٹر سے پوچھیں"]
       },
       omeprazole: {
@@ -255,6 +276,7 @@
         uses:["تیزابیت اور سینے کی جلن کے لیے","معدے اور گرہنی کے السر کے لیے","تیزابیت سے متعلق طویل مدتی مسائل کے لیے"],
         advantages:["تیزابیت میں مضبوط اور دیرپا کمی","السر کو ٹھیک ہونے میں مدد","عموماً روزانہ ایک بار لی جاتی ہے"],
         disadvantages:["سر درد یا متلی ہو سکتی ہے","غذائی اجزا کے جذب پر اثر پڑ سکتا ہے","طویل استعمال کے لیے طبی نگرانی ضروری ہے"],
+        sideEffects:["سر درد","متلی"],
         warnings:["کم سے کم مؤثر مدت تک استعمال کریں","خون آنے، وزن کم ہونے یا نگلنے میں مشکل پر فوراً طبی مدد لیں","حمل میں استعمال سے پہلے ڈاکٹر سے پوچھیں"]
       },
       amoxicillin: {
@@ -263,6 +285,7 @@
         uses:["کان، گلے اور سائنَس کے بعض بیکٹیریا انفیکشن","پیشاب کی نالی کے انفیکشن","سینے کے بعض انفیکشن"],
         advantages:["کئی قسم کے بیکٹیریا کے خلاف مؤثر","مختلف شکلوں میں دستیاب","بیکٹیریا کے انفیکشن میں عام استعمال"],
         disadvantages:["اسہال یا جلد پر دانے ہو سکتے ہیں","شدید الرجی کا خطرہ","وائرس کے خلاف مؤثر نہیں"],
+        sideEffects:["اسہال","جلد پر دانے","شدید الرجی"],
         warnings:["صرف ڈاکٹر کے بتائے ہوئے کورس کے مطابق مکمل کریں","پینسلین سے الرجی ہو تو استعمال نہ کریں","چہرے پر سوجن یا سانس میں دشواری پر فوری طبی مدد لیں"]
       }
     };
@@ -440,6 +463,7 @@
         uses: [],
         advantages: [],
         disadvantages: [],
+        sideEffects: [],
         warnings: ["Availability, strength and approved use vary by country. Consult a pharmacist or qualified healthcare professional."]
       };
     }
@@ -452,6 +476,50 @@
       return medicine.valid ? medicine : null;
     }
 
+    function extractFDAItems(label, fields) {
+      for (const field of fields) {
+        const values = label[field];
+        const rawText = Array.isArray(values) ? values.join(" ") : String(values || "");
+        const text = rawText
+          .replace(/<br\s*\/?>/gi, "\n")
+          .replace(/<\/(p|li|div|h\d)>/gi, "\n")
+          .replace(/<[^>]*>/g, " ")
+          .replace(/&nbsp;/gi, " ")
+          .replace(/&amp;/gi, "&")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (!text) continue;
+        const items = (text.match(/[^.!?]+[.!?]?/g) || [text])
+          .map(item => item.trim())
+          .filter(Boolean)
+          .slice(0, 3)
+          .map(item => item.length <= 360 ? item : item.slice(0, 357).trimEnd() + "...");
+        if (items.length) return items;
+      }
+      return [];
+    }
+
+    async function searchPubChemFormula(name) {
+      const ingredients = String(name || "").split(/\s*(?:;|\/|\+|\band\b)\s*/i)
+        .map(item => item.trim())
+        .filter(Boolean)
+        .slice(0, 3);
+      if (!ingredients.length) return "";
+
+      const formulas = [];
+      for (const ingredient of ingredients) {
+        const url = `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(ingredient)}/property/MolecularFormula/JSON`;
+        const response = await fetch(url);
+        if (response.status === 400 || response.status === 404) return "";
+        if (!response.ok) throw new Error("Molecular formula lookup failed.");
+        const payload = await response.json();
+        const formula = payload.PropertyTable?.Properties?.[0]?.MolecularFormula;
+        if (!formula) return "";
+        formulas.push(formula);
+      }
+      return formulas.join(" + ");
+    }
+
     async function searchOpenFDADirect(term) {
       const key = String(term).toLowerCase()
         .replace(/\d+\s*(?:mg|mcg|g|ml|tablets?|capsules?|syrups?|solutions?)?/g, "")
@@ -461,7 +529,8 @@
 
       const search = `openfda.brand_name:"${key}" openfda.generic_name:"${key}"`;
       const response = await fetch(`https://api.fda.gov/drug/label.json?${new URLSearchParams({ search, limit: "10" })}`);
-      if (!response.ok) return null;
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error("Live drug-label search failed.");
       const payload = await response.json();
       const result = (payload.results || []).find(item => item.openfda);
       if (!result) return null;
@@ -472,6 +541,7 @@
       if (!name) return null;
       const generic = first(openfda.generic_name) || "Not listed by openFDA";
       const forms = openfda.dosage_form || [];
+      const warnings = extractFDAItems(result, ["boxed_warning", "warnings_and_cautions", "warnings", "do_not_use"]);
       return {
         valid: true,
         name,
@@ -479,17 +549,20 @@
         category: `Dosage form: ${forms.length ? forms.slice(0, 3).join(", ") : "Not listed"}`,
         rx: "Check local prescription status",
         formula: "",
-        formulaNote: "Source: openFDA US drug labeling database",
-        uses: [],
+        formulaNote: "Drug-label information source: openFDA; formula lookup uses PubChem",
+        uses: extractFDAItems(result, ["indications_and_usage", "purpose"]),
         advantages: [],
-        disadvantages: [],
-        warnings: ["Medication availability and labeling vary by country. Consult a pharmacist or qualified healthcare professional."]
+        disadvantages: extractFDAItems(result, ["contraindications"]),
+        sideEffects: extractFDAItems(result, ["adverse_reactions"]),
+        warnings: warnings.length
+          ? warnings
+          : ["Medication availability and labeling vary by country. Consult a pharmacist or qualified healthcare professional."]
       };
     }
 
     function formatFormula(text) {
       const el = elements("span", "formula-value");
-      String(text || "Not available").split(/(\d+)/).forEach((part, i) => {
+      String(text || t("formulaNotAvailable")).split(/(\d+)/).forEach((part, i) => {
         if (!part) return;
         if (i % 2) el.append(elements("sub", "", part));
         else el.append(document.createTextNode(part));
@@ -497,9 +570,11 @@
       return el;
     }
 
-    function makeList(items) {
+    function makeList(items, emptyText) {
       const ul = elements("ul");
-      (items || []).forEach(item => ul.append(elements("li", "", item)));
+      const entries = Array.isArray(items) ? items : [];
+      if (!entries.length) ul.append(elements("li", "", emptyText || t("notListed")));
+      else entries.forEach(item => ul.append(elements("li", "", item)));
       return ul;
     }
 
@@ -521,7 +596,10 @@
       const formula = elements("div", "formula");
       const formulaLeft = elements("div");
       formulaLeft.append(elements("div", "formula-label", t("formula")), formatFormula(data.formula));
-      const formulaNote = elements("span", "meta", value("formulaNote", data.formulaNote || ""));
+      const formulaNoteText = data.formulaNoteKey
+        ? t(data.formulaNoteKey)
+        : value("formulaNote", data.formulaNote || "");
+      const formulaNote = elements("span", "meta", formulaNoteText);
       formulaNote.dir = currentLanguage === "ur" ? "rtl" : "ltr";
       formula.append(formulaLeft, formulaNote);
 
@@ -529,14 +607,17 @@
       const uses = elements("div", "section good");
       uses.append(elements("h3", "", t("uses")), makeList(value("uses", data.uses)));
       const benefits = elements("div", "section good");
-      benefits.append(elements("h3", "", t("advantages")), makeList(value("advantages", data.advantages)));
+      const advantageItems = value("advantages", data.advantages);
+      benefits.append(elements("h3", "", t("advantages")), makeList(advantageItems, t("benefitsVary")));
       const risks = elements("div", "section");
       risks.style.borderColor = "#ecc3bd";
       risks.append(elements("h3", "", t("disadvantages")), makeList(value("disadvantages", data.disadvantages)));
+      const sideEffects = elements("div", "section");
+      sideEffects.append(elements("h3", "", t("sideEffects")), makeList(value("sideEffects", data.sideEffects)));
       const warning = elements("div", "section warn");
       warning.append(elements("h3", "", t("warnings")), makeList(value("warnings", data.warnings)));
 
-      grid.append(uses, benefits, risks, warning);
+      grid.append(uses, benefits, risks, sideEffects, warning);
       card.append(top, formula, grid);
       result.replaceChildren(card);
       if (scroll) card.scrollIntoView({ behavior:"smooth", block:"start" });
@@ -550,12 +631,45 @@
       try {
         const data = await loadMedicineData();
         let medicine = findMedicine(term, data);
-        if (!medicine) medicine = await searchOpenFDA(term);
+        let liveLookupUnavailable = false;
+        if (!medicine || medicine.formulaNote === "Educational name-only entry") {
+          try {
+            const liveMedicine = await searchOpenFDA(term);
+            if (liveMedicine) medicine = liveMedicine;
+          } catch (error) {
+            if (!medicine) throw error;
+            liveLookupUnavailable = true;
+          }
+        }
+        let formulaLookupFailed = false;
+        if (medicine && !medicine.formula) {
+          try {
+            const formula = await searchPubChemFormula(medicine.generic || medicine.name);
+            medicine = {
+              ...medicine,
+              formula,
+              formulaNoteKey: formula ? "formulaSourceNote" : "formulaNotFoundNote"
+            };
+          } catch (error) {
+            formulaLookupFailed = true;
+            medicine = {
+              ...medicine,
+              formulaNoteKey: "formulaLookupErrorNote"
+            };
+          }
+        }
         const medicineKey = medicine
           ? Object.keys(data.medicines).find(key => data.medicines[key] === medicine)
           : null;
         render(medicine ? { ...medicine, medicineKey } : { valid:false, messageKey:"notFound" });
-        setStatus("");
+        const unavailableStatus = liveLookupUnavailable && formulaLookupFailed
+          ? "liveDataUnavailable"
+          : liveLookupUnavailable
+            ? "liveDetailsUnavailable"
+            : formulaLookupFailed
+              ? "formulaUnavailable"
+              : "";
+        setStatus(unavailableStatus);
       } catch (error) {
         setStatus("loadError");
       }

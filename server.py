@@ -1,3 +1,4 @@
+import html
 import json
 import os
 import re
@@ -33,6 +34,7 @@ def make_curated_result(name):
         "uses": [],
         "advantages": [],
         "disadvantages": [],
+        "sideEffects": [],
         "warnings": ["Availability, strength and approved use vary by country. Consult a pharmacist or qualified healthcare professional."]
     }
 
@@ -78,9 +80,31 @@ def find_medicine(term):
 
 
 def normalize_openfda_name(value):
+    if value is None:
+        return ""
     if isinstance(value, list):
         return next((str(item).strip() for item in value if str(item).strip()), "")
     return str(value).strip()
+
+
+def extract_label_items(label, fields):
+    for field in fields:
+        value = label.get(field)
+        if isinstance(value, list):
+            text = " ".join(str(item).strip() for item in value if str(item).strip())
+        else:
+            text = str(value).strip() if value is not None else ""
+        if not text:
+            continue
+        text = html.unescape(re.sub(r"<[^>]*>", " ", text))
+        text = re.sub(r"\s+", " ", text).strip()
+        sentences = [item.strip() for item in re.split(r"(?<=[.!?])\s+", text) if item.strip()]
+        if sentences:
+            return [
+                item if len(item) <= 360 else item[:357].rstrip() + "..."
+                for item in sentences[:3]
+            ]
+    return []
 
 
 def search_openfda(term):
@@ -118,11 +142,13 @@ def search_openfda(term):
             "category": "Dosage form: " + (", ".join(dosage_forms[:3]) if dosage_forms else "Not listed"),
             "rx": "Check local prescription status",
             "formula": "",
-            "formulaNote": "Source: openFDA US drug labeling database",
-            "uses": [],
+            "formulaNote": "Drug-label information source: openFDA; formula lookup uses PubChem",
+            "uses": extract_label_items(result, ("indications_and_usage", "purpose")),
             "advantages": [],
-            "disadvantages": [],
-            "warnings": ["Medication availability and labeling vary by country. Consult a pharmacist or qualified healthcare professional."]
+            "disadvantages": extract_label_items(result, ("contraindications",)),
+            "sideEffects": extract_label_items(result, ("adverse_reactions",)),
+            "warnings": extract_label_items(result, ("boxed_warning", "warnings_and_cautions", "warnings", "do_not_use"))
+                or ["Medication availability and labeling vary by country. Consult a pharmacist or qualified healthcare professional."]
         }
         OPENFDA_CACHE[key] = data
         return data
@@ -146,8 +172,10 @@ class Handler(BaseHTTPRequestHandler):
             query = parse_qs(parsed.query).get("q", [""])[0]
             try:
                 data = find_medicine(query)
-                if not data:
-                    data = search_openfda(query)
+                if not data or data.get("formulaNote") == "Educational name-only entry":
+                    live_data = search_openfda(query)
+                    if live_data:
+                        data = live_data
             except (HTTPError, OSError, TimeoutError, json.JSONDecodeError, UnicodeError) as error:
                 self.log_error("Live medicine search failed: %s", error)
                 self.send_json(502, {"valid": False, "message": "Live medicine search is temporarily unavailable. Please try again."})
