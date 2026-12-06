@@ -6,6 +6,7 @@
   <title>MediGuide - Virtual Doctor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -23,6 +24,9 @@
     .navlinks { display:flex; align-items:center; gap:28px; color:#60756f; font-size:14px; }
     .navlinks a { color:inherit; text-decoration:none; }
     .secure { color:var(--green)!important; background:var(--mint); padding:8px 12px; border-radius:20px; font-weight:700; }
+    .language-switch { display:flex; align-items:center; gap:4px; padding:4px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .language-switch button { border:0; border-radius:8px; padding:7px 10px; background:transparent; color:var(--muted); cursor:pointer; font-weight:700; }
+    .language-switch button[aria-pressed="true"] { background:var(--mint); color:var(--green); }
     main { width:min(1180px,calc(100% - 40px)); margin:auto; padding:38px 0 60px; }
     .hero { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:30px; margin-bottom:30px; }
     .eyebrow { color:var(--green); font-weight:800; font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
@@ -80,12 +84,23 @@
     @keyframes spin { to { transform:rotate(360deg); } }
     .photo-note { margin:10px 0 0; color:var(--muted); font-size:12px; line-height:1.5; }
     .disclaimer { margin-top:20px; color:var(--muted); font-size:12px; text-align:center; line-height:1.6; }
+    html[dir="rtl"] body { font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif; }
+    html[dir="rtl"] h1, html[dir="rtl"] .brand, html[dir="rtl"] .result-top h2 { font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif; }
+    html[dir="rtl"] h1 { line-height:1.8; letter-spacing:0; }
+    html[dir="rtl"] .navlinks, html[dir="rtl"] .tabs, html[dir="rtl"] .suggestions { flex-direction:row-reverse; }
+    html[dir="rtl"] .nav, html[dir="rtl"] .result-top, html[dir="rtl"] .formula { direction:rtl; }
+    html[dir="rtl"] .search-wrap span { left:auto; right:15px; }
+    html[dir="rtl"] input { padding:14px 43px 14px 14px; text-align:right; }
+    html[dir="rtl"] .section ul { padding-left:0; padding-right:20px; }
+    html[dir="rtl"] .result-top h2 { line-height:1.8; letter-spacing:0; }
+    html[dir="rtl"] .formula-value, html[dir="rtl"] .meta[dir="ltr"], html[dir="rtl"] .pill { direction:ltr; unicode-bidi:isolate; }
     @media(max-width:850px) {
       .hero { grid-template-columns:1fr; } .hero-art { display:none; } h1 { font-size:40px; }
       .result-grid { grid-template-columns:1fr; } .section.warn { grid-column:auto; }
     }
     @media(max-width:600px) {
       .navlinks a { display:none; } main,.nav { width:min(100% - 28px,1180px); } main { padding:24px 0 40px; }
+      .nav { gap:8px; } .language-switch button { padding:6px 8px; }
       h1 { font-size:34px; letter-spacing:-1px; } .lead { font-size:15px; }
       .search-row { flex-wrap:wrap; } .search-wrap { flex-basis:100%; } .search-btn,.upload-btn { flex:1; }
       .result-top { flex-direction:column; padding:20px; } .result-top h2 { font-size:27px; }
@@ -98,15 +113,23 @@
   <header class="topbar">
     <nav class="nav">
       <div class="brand"><div class="brand-mark">+</div>MediGuide</div>
-      <div class="navlinks"><a href="#search">Medicine search</a><a href="#safety">Safety guide</a><a class="secure" href="#search">Virtual consultation</a></div>
+      <div class="navlinks">
+        <a href="#search" data-i18n="navSearch">Medicine search</a>
+        <a href="#safety" data-i18n="navSafety">Safety guide</a>
+        <a class="secure" href="#search" data-i18n="navConsult">Virtual consultation</a>
+        <div class="language-switch" role="group" aria-label="Language" data-i18n-aria-label="language">
+          <button type="button" class="language-option" data-language="en" aria-pressed="true">English</button>
+          <button type="button" class="language-option" data-language="ur" aria-pressed="false" lang="ur">اردو</button>
+        </div>
+      </div>
     </nav>
   </header>
   <main>
     <section class="hero">
       <div>
-        <div class="eyebrow">Trusted medicine information</div>
-        <h1>Know your medicine before you take it.</h1>
-        <p class="lead">Search a medicine name to view general uses, safety information and key details. Your search stays on this device.</p>
+        <div class="eyebrow" data-i18n="eyebrow">Trusted medicine information</div>
+        <h1 data-i18n="headline">Know your medicine before you take it.</h1>
+        <p class="lead" data-i18n="lead">Search a medicine name to view general uses, safety information and key details. Your search stays on this device.</p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="orb"></div>
@@ -114,28 +137,28 @@
           <div class="phone-card"><div class="pill-icon">+</div></div>
           <div class="phone-lines"><i></i><i></i><i></i></div>
         </div>
-        <div class="badge"><b>Verified guide</b>Clear & practical</div>
+        <div class="badge"><b data-i18n="verified">Verified guide</b><span data-i18n="practical">Clear & practical</span></div>
       </div>
     </section>
 
     <section class="search-panel" id="search">
       <div class="tabs">
-        <button class="tab active" id="nameTab" type="button">Search by name</button>
-        <button class="tab" id="photoTab" type="button">Upload a photo</button>
+        <button class="tab active" id="nameTab" type="button" data-i18n="searchByName">Search by name</button>
+        <button class="tab" id="photoTab" type="button" data-i18n="uploadPhoto">Upload a photo</button>
       </div>
       <div class="search-row">
-        <div class="search-wrap"><span>⌕</span><input id="query" type="text" placeholder="Enter medicine name..." aria-label="Medicine name"></div>
-        <button class="search-btn" id="searchBtn" type="button">Search medicine</button>
-        <label class="upload-btn" id="uploadLabel" style="display:none;align-items:center;justify-content:center">Choose photo<input id="file" type="file" accept="image/*" hidden></label>
+        <div class="search-wrap"><span>⌕</span><input id="query" type="text" placeholder="Enter medicine name..." aria-label="Medicine name" data-i18n-placeholder="placeholder" data-i18n-aria-label="medicineName"></div>
+        <button class="search-btn" id="searchBtn" type="button" data-i18n="searchMedicine">Search medicine</button>
+        <label class="upload-btn" id="uploadLabel" style="display:none;align-items:center;justify-content:center"><span data-i18n="choosePhoto">Choose photo</span><input id="file" type="file" accept="image/*" hidden></label>
       </div>
-      <div class="preview" id="preview"><img id="previewImg" alt=""><span id="fileName"></span><button id="removeFile" type="button">Remove</button></div>
-      <div class="suggestions">Popular: <button class="suggestion" type="button">Paracetamol</button><button class="suggestion" type="button">Ibuprofen</button><button class="suggestion" type="button">Cetirizine</button><button class="suggestion" type="button">Omeprazole</button></div>
-      <p class="photo-note">Photo lookup matches a medicine name in the file name only. The image is not uploaded or analyzed.</p>
+      <div class="preview" id="preview"><img id="previewImg" alt=""><span id="fileName"></span><button id="removeFile" type="button" data-i18n="remove">Remove</button></div>
+      <div class="suggestions"><span data-i18n="popular">Popular:</span> <button class="suggestion" type="button">Paracetamol</button><button class="suggestion" type="button">Ibuprofen</button><button class="suggestion" type="button">Cetirizine</button><button class="suggestion" type="button">Omeprazole</button></div>
+      <p class="photo-note" data-i18n="photoNote">Photo lookup matches a medicine name in the file name only. The image is not uploaded or analyzed.</p>
       <div id="status" role="status" aria-live="polite"></div>
     </section>
 
     <section id="result"></section>
-    <p class="disclaimer" id="safety">MediGuide provides general educational information only and does not replace a doctor or pharmacist. It is not a diagnosis or prescription. Ask a healthcare professional before use, especially for children, pregnancy or existing medical conditions.</p>
+    <p class="disclaimer" id="safety" data-i18n="disclaimer">MediGuide provides general educational information only and does not replace a doctor or pharmacist. It is not a diagnosis or prescription. Ask a healthcare professional before use, especially for children, pregnancy or existing medical conditions.</p>
   </main>
 
   <script>
@@ -146,6 +169,129 @@
     let selectedFile = null;
     let previewUrl = null;
     let medicineDataPromise;
+    let currentLanguage = "en";
+    let lastResult = null;
+    let currentStatus = "";
+
+    const translations = {
+      en: {
+        navSearch:"Medicine search", navSafety:"Safety guide", navConsult:"Virtual consultation",
+        eyebrow:"Trusted medicine information", headline:"Know your medicine before you take it.",
+        lead:"Search a medicine name to view general uses, safety information and key details. Your search stays on this device.",
+        verified:"Verified guide", practical:"Clear & practical", searchByName:"Search by name",
+        uploadPhoto:"Upload a photo", placeholder:"Enter medicine name...", medicineName:"Medicine name",
+        searchMedicine:"Search medicine", choosePhoto:"Choose photo", remove:"Remove", popular:"Popular:",
+        photoNote:"Photo lookup matches a medicine name in the file name only. The image is not uploaded or analyzed.",
+        disclaimer:"MediGuide provides general educational information only and does not replace a doctor or pharmacist. It is not a diagnosis or prescription. Ask a healthcare professional before use, especially for children, pregnancy or existing medical conditions.",
+        formula:"Molecular formula", uses:"What it is used for", advantages:"Advantages",
+        disadvantages:"Disadvantages & side effects", warnings:"Important safety information",
+        general:"General information", empty:"Please enter a medicine name.",
+        notFound:"No matching medicine found. Try another name.",
+        loadError:"Medicine information could not be loaded. Check your connection and try again.",
+        filenameNotFound:"No medicine name found in this file name. Search by medicine name instead.",
+        photoMatched:"Matched from the file name. The image itself was not analyzed.",
+        photoPrivate:"For privacy, photo lookup does not upload or analyze image contents.",
+        photoAlt:"Selected medicine photo", language:"Language", searching:"Searching medicine information..."
+      },
+      ur: {
+        navSearch:"دوا تلاش کریں", navSafety:"حفاظتی رہنمائی", navConsult:"آن لائن مشورہ",
+        eyebrow:"ادویات کی قابلِ اعتماد معلومات", headline:"دوا استعمال کرنے سے پہلے اس کے بارے میں جانیں۔",
+        lead:"دوا کا نام تلاش کریں اور اس کے استعمال، حفاظتی معلومات اور اہم تفصیلات دیکھیں۔ آپ کی تلاش اسی ڈیوائس پر رہتی ہے۔",
+        verified:"مستند رہنمائی", practical:"واضح اور آسان", searchByName:"نام سے تلاش کریں",
+        uploadPhoto:"تصویر منتخب کریں", placeholder:"دوا کا نام لکھیں...", medicineName:"دوا کا نام",
+        searchMedicine:"دوا تلاش کریں", choosePhoto:"تصویر چنیں", remove:"ہٹائیں", popular:"عام ادویات:",
+        photoNote:"تصویر کی تلاش صرف فائل کے نام میں دوا کا نام دیکھتی ہے۔ تصویر اپ لوڈ یا اسکین نہیں ہوتی۔",
+        disclaimer:"MediGuide صرف عام تعلیمی معلومات فراہم کرتا ہے، یہ ڈاکٹر یا فارماسسٹ کا متبادل نہیں۔ یہ تشخیص یا نسخہ نہیں ہے۔ استعمال سے پہلے طبی ماہر سے مشورہ کریں، خصوصاً بچوں، حمل یا کسی بیماری کی صورت میں۔",
+        formula:"کیمیائی فارمولا", uses:"یہ دوا کن کاموں کے لیے ہے", advantages:"فوائد",
+        disadvantages:"نقصانات اور مضر اثرات", warnings:"اہم حفاظتی معلومات",
+        general:"عام معلومات", empty:"براہِ کرم دوا کا نام لکھیں۔",
+        notFound:"یہ دوا نہیں ملی۔ کوئی دوسرا نام تلاش کریں۔",
+        loadError:"دوا کی معلومات لوڈ نہیں ہو سکیں۔ انٹرنیٹ چیک کرکے دوبارہ کوشش کریں۔",
+        filenameNotFound:"فائل کے نام میں دوا کا نام نہیں ملا۔ اس کے بجائے دوا کا نام تلاش کریں۔",
+        photoMatched:"فائل کے نام سے دوا کا نام ملا۔ تصویر کو اسکین نہیں کیا گیا۔",
+        photoPrivate:"آپ کی رازداری کے لیے تصویر اپ لوڈ یا اسکین نہیں کی جاتی۔",
+        photoAlt:"منتخب دوا کی تصویر", language:"زبان", searching:"دوا کی معلومات تلاش کی جا رہی ہیں..."
+      }
+    };
+
+    const medicineTranslations = {
+      paracetamol: {
+        generic:"ایسیٹامنفین", category:"درد کم کرنے اور بخار اتارنے کی دوا",
+        rx:"بغیر نسخے کے دستیاب", formulaNote:"سالماتی وزن تقریباً 151 گرام فی مول",
+        uses:["ہلکے سے درمیانے درد کے لیے","سر درد اور دانت کے درد کے لیے","بخار اور فلو کی علامات کے لیے"],
+        advantages:["معدے پر نسبتاً نرم اثر","کم قیمت اور عام دستیابی","ماہر کے مشورے سے کئی عمر کے افراد کے لیے موزوں"],
+        disadvantages:["زیادہ مقدار جگر کو شدید نقصان پہنچا سکتی ہے","سوزش کم نہیں کرتی","جلد پر الرجی کا امکان کم مگر موجود ہے"],
+        warnings:["پیراسیٹامول والی دوسری ادویات کے ساتھ استعمال نہ کریں","جگر کی بیماری یا باقاعدہ الکحل کے استعمال کی صورت میں پہلے ڈاکٹر سے پوچھیں"]
+      },
+      ibuprofen: {
+        generic:"برانڈز: بروفن، ایڈول، نوروفین", category:"درد اور سوزش کم کرنے والی دوا (NSAID)",
+        rx:"بغیر نسخے کے دستیاب", formulaNote:"سالماتی وزن تقریباً 206 گرام فی مول",
+        uses:["درد اور ماہواری کے درد کے لیے","بخار کے لیے","سوزش اور جوڑوں کے درد کے لیے"],
+        advantages:["درد کے ساتھ سوزش بھی کم کرتی ہے","اثر نسبتاً جلد شروع ہوتا ہے","پٹھوں اور جوڑوں کے درد میں مفید"],
+        disadvantages:["معدے میں جلن یا السر ہو سکتا ہے","بلڈ پریشر بڑھ سکتا ہے","گردوں پر اثر پڑ سکتا ہے"],
+        warnings:["صرف ہدایت کے مطابق لیں، بہتر ہے کھانے کے ساتھ","ڈاکٹر کے مشورے کے بغیر اسپرین یا دوسری NSAID ادویات کے ساتھ نہ لیں","دل، گردے یا معدے کی بیماری ہو تو ڈاکٹر سے مشورہ کریں"]
+      },
+      cetirizine: {
+        generic:"برانڈز: زائرٹیک، سیٹزین", category:"الرجی کے لیے اینٹی ہسٹامین دوا",
+        rx:"بغیر نسخے کے دستیاب", formulaNote:"سالماتی وزن تقریباً 389 گرام فی مول",
+        uses:["موسمی الرجی اور ہی فیور کے لیے","چھینک اور ناک بہنے کے لیے","جلد کی خارش اور چھپاکی کے لیے"],
+        advantages:["عموماً روزانہ ایک بار لی جاتی ہے","الرجی سے دیرپا آرام","پرانے اینٹی ہسٹامین کے مقابلے میں کم غنودگی"],
+        disadvantages:["کچھ لوگوں کو غنودگی ہو سکتی ہے","منہ خشک یا سر درد ہو سکتا ہے","گردوں کی بیماری میں خوراک بدلنے کی ضرورت ہو سکتی ہے"],
+        warnings:["گاڑی چلانے سے پہلے دیکھیں کہ دوا آپ پر کیا اثر کرتی ہے","حمل یا چھوٹے بچوں کے لیے استعمال سے پہلے ڈاکٹر سے پوچھیں"]
+      },
+      omeprazole: {
+        generic:"برانڈز: لوسیک، پرلوسیک", category:"معدے کا تیزاب کم کرنے والی دوا",
+        rx:"نسخے یا بغیر نسخے کے دستیاب", formulaNote:"سالماتی وزن تقریباً 345 گرام فی مول",
+        uses:["تیزابیت اور سینے کی جلن کے لیے","معدے اور گرہنی کے السر کے لیے","تیزابیت سے متعلق طویل مدتی مسائل کے لیے"],
+        advantages:["تیزابیت میں مضبوط اور دیرپا کمی","السر کو ٹھیک ہونے میں مدد","عموماً روزانہ ایک بار لی جاتی ہے"],
+        disadvantages:["سر درد یا متلی ہو سکتی ہے","غذائی اجزا کے جذب پر اثر پڑ سکتا ہے","طویل استعمال کے لیے طبی نگرانی ضروری ہے"],
+        warnings:["کم سے کم مؤثر مدت تک استعمال کریں","خون آنے، وزن کم ہونے یا نگلنے میں مشکل پر فوراً طبی مدد لیں","حمل میں استعمال سے پہلے ڈاکٹر سے پوچھیں"]
+      },
+      amoxicillin: {
+        generic:"پینسلین گروپ کی اینٹی بایوٹک", category:"اینٹی بایوٹک",
+        rx:"صرف ڈاکٹر کے نسخے پر", formulaNote:"سالماتی وزن تقریباً 365 گرام فی مول",
+        uses:["کان، گلے اور سائنَس کے بعض بیکٹیریا انفیکشن","پیشاب کی نالی کے انفیکشن","سینے کے بعض انفیکشن"],
+        advantages:["کئی قسم کے بیکٹیریا کے خلاف مؤثر","مختلف شکلوں میں دستیاب","بیکٹیریا کے انفیکشن میں عام استعمال"],
+        disadvantages:["اسہال یا جلد پر دانے ہو سکتے ہیں","شدید الرجی کا خطرہ","وائرس کے خلاف مؤثر نہیں"],
+        warnings:["صرف ڈاکٹر کے بتائے ہوئے کورس کے مطابق مکمل کریں","پینسلین سے الرجی ہو تو استعمال نہ کریں","چہرے پر سوجن یا سانس میں دشواری پر فوری طبی مدد لیں"]
+      }
+    };
+
+    function t(key) {
+      return translations[currentLanguage][key] || translations.en[key] || key;
+    }
+
+    function setStatus(key) {
+      currentStatus = key;
+      status.textContent = key ? t(key) : "";
+    }
+
+    function setLanguage(language) {
+      currentLanguage = language;
+      const isUrdu = language === "ur";
+      document.documentElement.lang = isUrdu ? "ur" : "en";
+      document.documentElement.dir = isUrdu ? "rtl" : "ltr";
+      document.title = isUrdu ? "میڈی گائیڈ - ورچوئل ڈاکٹر" : "MediGuide - Virtual Doctor";
+      document.querySelectorAll("[data-i18n]").forEach(node => {
+        node.textContent = t(node.dataset.i18n);
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(node => {
+        node.placeholder = t(node.dataset.i18nPlaceholder);
+      });
+      document.querySelectorAll("[data-i18n-aria-label]").forEach(node => {
+        node.setAttribute("aria-label", t(node.dataset.i18nAriaLabel));
+      });
+      document.querySelector("#previewImg").alt = t("photoAlt");
+      document.querySelectorAll(".language-option").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.language === language));
+      });
+      if (lastResult) render(lastResult, false);
+      if (currentStatus === "searching") {
+        status.innerHTML = '<span class="spinner"></span>' + t("searching");
+      } else if (currentStatus) {
+        setStatus(currentStatus);
+      }
+    }
 
     function elements(type, cls, text) {
       const el = document.createElement(type);
@@ -199,51 +345,59 @@
       return ul;
     }
 
-    function render(data) {
+    function render(data, scroll = true) {
+      lastResult = data;
       if (!data || !data.valid) {
-        result.replaceChildren(elements("div", "notfound", data?.message || "No matching medicine found. Try another name."));
+        result.replaceChildren(elements("div", "notfound", t(data?.messageKey || "notFound")));
         return;
       }
+      const translated = currentLanguage === "ur" ? medicineTranslations[data.medicineKey] : null;
+      const value = (key, fallback) => translated && translated[key] ? translated[key] : fallback;
       const card = elements("article", "result-card");
       const top = elements("div", "result-top");
       const title = elements("div");
-      title.append(elements("h2", "", data.name), elements("div", "meta", data.generic || ""));
-      title.append(elements("div", "category", data.category || ""));
-      top.append(title, elements("span", "pill", data.rx || "General information"));
+      title.append(elements("h2", "", data.name), elements("div", "meta", value("generic", data.generic || "")));
+      title.append(elements("div", "category", value("category", data.category || "")));
+      top.append(title, elements("span", "pill", value("rx", data.rx || t("general"))));
 
       const formula = elements("div", "formula");
       const formulaLeft = elements("div");
-      formulaLeft.append(elements("div", "formula-label", "Molecular formula"), formatFormula(data.formula));
-      formula.append(formulaLeft, elements("span", "meta", data.formulaNote || ""));
+      formulaLeft.append(elements("div", "formula-label", t("formula")), formatFormula(data.formula));
+      const formulaNote = elements("span", "meta", value("formulaNote", data.formulaNote || ""));
+      formulaNote.dir = currentLanguage === "ur" ? "rtl" : "ltr";
+      formula.append(formulaLeft, formulaNote);
 
       const grid = elements("div", "result-grid");
       const uses = elements("div", "section good");
-      uses.append(elements("h3", "", "What it is used for"), makeList(data.uses));
+      uses.append(elements("h3", "", t("uses")), makeList(value("uses", data.uses)));
       const benefits = elements("div", "section good");
-      benefits.append(elements("h3", "", "Advantages"), makeList(data.advantages));
+      benefits.append(elements("h3", "", t("advantages")), makeList(value("advantages", data.advantages)));
       const risks = elements("div", "section");
       risks.style.borderColor = "#ecc3bd";
-      risks.append(elements("h3", "", "Disadvantages & side effects"), makeList(data.disadvantages));
+      risks.append(elements("h3", "", t("disadvantages")), makeList(value("disadvantages", data.disadvantages)));
       const warning = elements("div", "section warn");
-      warning.append(elements("h3", "", "Important safety information"), makeList(data.warnings));
+      warning.append(elements("h3", "", t("warnings")), makeList(value("warnings", data.warnings)));
 
       grid.append(uses, benefits, risks, warning);
       card.append(top, formula, grid);
       result.replaceChildren(card);
-      card.scrollIntoView({ behavior:"smooth", block:"start" });
+      if (scroll) card.scrollIntoView({ behavior:"smooth", block:"start" });
     }
 
     async function search() {
       const term = query.value.trim();
-      if (!term) { status.textContent = "Please enter a medicine name."; query.focus(); return; }
-      status.innerHTML = '<span class="spinner"></span>Searching medicine information...';
+      if (!term) { setStatus("empty"); query.focus(); return; }
+      currentStatus = "searching";
+      status.innerHTML = '<span class="spinner"></span>' + t("searching");
       try {
         const data = await loadMedicineData();
-        const medicine = findMedicine(term, data);
-        render(medicine || { valid:false, message:"No matching medicine found. Try another name." });
-        status.textContent = "";
+        const key = String(term).toLowerCase().replace(/[^a-z]/g, "");
+        const medicineKey = data.aliases[key] || key;
+        const medicine = data.medicines[medicineKey];
+        render(medicine ? { ...medicine, medicineKey } : { valid:false, messageKey:"notFound" });
+        setStatus("");
       } catch (error) {
-        status.textContent = "Medicine information could not be loaded. Check your connection and try again.";
+        setStatus("loadError");
       }
     }
 
@@ -254,16 +408,20 @@
         const terms = Object.keys(data.medicines).concat(Object.keys(data.aliases)).sort((a, b) => b.length - a.length);
         const filename = selectedFile.name.toLowerCase().replace(/[^a-z]/g, "");
         const match = terms.find(term => filename.includes(term));
-        const medicine = match ? findMedicine(match, data) : null;
-        render(medicine || { valid:false, message:"No medicine name found in this file name. Search by medicine name instead." });
-        status.textContent = medicine ? "Matched from the file name. The image itself was not analyzed." : "For privacy, photo lookup does not upload or analyze image contents.";
+        const medicineKey = match ? data.aliases[match] || match : null;
+        const medicine = medicineKey ? data.medicines[medicineKey] : null;
+        render(medicine ? { ...medicine, medicineKey } : { valid:false, messageKey:"filenameNotFound" });
+        setStatus(medicine ? "photoMatched" : "photoPrivate");
       } catch (error) {
-        status.textContent = "Medicine information could not be loaded. Check your connection and try again.";
+        setStatus("loadError");
       }
     }
 
     document.querySelector("#nameTab").onclick = () => setMode("name");
     document.querySelector("#photoTab").onclick = () => setMode("photo");
+    document.querySelectorAll(".language-option").forEach(button => {
+      button.onclick = () => setLanguage(button.dataset.language);
+    });
     document.querySelector("#searchBtn").onclick = search;
     query.addEventListener("keydown", event => { if (event.key === "Enter") search(); });
     document.querySelectorAll(".suggestion").forEach(button => button.onclick = () => { setMode("name"); query.value = button.textContent; search(); });
@@ -284,9 +442,11 @@
       previewUrl = null;
       document.querySelector("#previewImg").removeAttribute("src");
       document.querySelector("#preview").style.display = "none";
+      lastResult = null;
       result.replaceChildren();
-      status.textContent = "";
+      setStatus("");
     };
+
   </script>
 </body>
 </html>

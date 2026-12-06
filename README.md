@@ -1,6 +1,6 @@
 # MediGuide
 
-MediGuide is a responsive, browser-based medicine information guide. Search uses the bundled `medicines.json` file, so names and searches are not sent to an API. Photo lookup only checks whether a supported medicine name appears in the image filename; it does not perform OCR or upload the image.
+MediGuide is a responsive, browser-based medicine information guide that works on desktop and mobile browsers. Use the English/Urdu toggle to change the interface and medicine guidance; Urdu uses a right-to-left layout. Search uses the bundled `medicines.json` file, so names and searches are not sent to an API. Photo lookup only checks whether a supported medicine name appears in the image filename; it does not perform OCR or upload the image.
 
 ## Run locally
 
