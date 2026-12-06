@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediGuide - Virtual Doctor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#12372f; --green:#0d7c64; --mint:#eaf4ef; --line:#dbe7e1;
+      --white:#fff; --page:#f4f8f6; --text:#18372f; --muted:#71827d;
+      --orange:#e9a23b; --red:#bc5a4e; --shadow:0 16px 50px rgba(27,78,63,.10);
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"DM Sans",sans-serif; background:var(--page); color:var(--text); }
+    button,input { font:inherit; }
+    .topbar { height:72px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; }
+    .nav { width:min(1180px,calc(100% - 40px)); margin:auto; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:11px; color:var(--navy); font:800 20px "Manrope",sans-serif; }
+    .brand-mark { width:38px; height:38px; border-radius:11px; background:var(--green); display:grid; place-items:center; color:#fff; font-size:24px; font-weight:800; }
+    .navlinks { display:flex; align-items:center; gap:28px; color:#60756f; font-size:14px; }
+    .navlinks a { color:inherit; text-decoration:none; }
+    .secure { color:var(--green)!important; background:var(--mint); padding:8px 12px; border-radius:20px; font-weight:700; }
+    main { width:min(1180px,calc(100% - 40px)); margin:auto; padding:38px 0 60px; }
+    .hero { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:30px; margin-bottom:30px; }
+    .eyebrow { color:var(--green); font-weight:800; font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:9px 0 10px; max-width:650px; font:800 48px/1.08 "Manrope",sans-serif; letter-spacing:-2px; color:var(--navy); }
+    .lead { max-width:650px; color:var(--muted); font-size:17px; line-height:1.65; }
+    .hero-art { height:280px; position:relative; display:grid; place-items:center; }
+    .orb { width:260px; height:260px; border-radius:50%; background:linear-gradient(145deg,#dcece4,#f6faf8); position:absolute; }
+    .phone { position:absolute; width:178px; height:220px; border:10px solid #18372f; border-radius:28px; background:#fff; transform:rotate(5deg); box-shadow:0 20px 35px rgba(31,71,59,.16); padding:26px 14px 12px; }
+    .phone:before { content:""; position:absolute; width:52px; height:5px; border-radius:6px; background:#18372f; top:10px; left:53px; }
+    .phone-card { height:88px; border-radius:14px; background:var(--mint); display:grid; place-items:center; }
+    .pill-icon { width:54px; height:54px; border-radius:50%; background:var(--green); display:grid; place-items:center; color:#fff; font-size:28px; box-shadow:0 8px 18px rgba(13,124,100,.22); }
+    .phone-lines { margin-top:13px; }
+    .phone-lines i { display:block; height:7px; border-radius:5px; background:#dce8e2; margin:8px 0; }
+    .phone-lines i:nth-child(2) { width:70%; } .phone-lines i:nth-child(3) { width:84%; }
+    .badge { position:absolute; right:20px; bottom:36px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 14px; box-shadow:var(--shadow); font-size:12px; color:var(--muted); }
+    .badge b { display:block; color:var(--navy); font-size:15px; }
+    .search-panel { background:#fff; border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:18px; }
+    .tabs { display:flex; gap:8px; margin-bottom:12px; }
+    .tab { border:0; background:transparent; color:var(--muted); padding:8px 12px; border-radius:9px; cursor:pointer; font-weight:700; }
+    .tab.active { background:var(--mint); color:var(--green); }
+    .search-row { display:flex; gap:10px; }
+    .search-wrap { flex:1; position:relative; }
+    .search-wrap span { position:absolute; left:15px; top:13px; color:var(--muted); }
+    input { width:100%; border:1.5px solid var(--line); border-radius:12px; background:#fbfdfc; color:var(--text); padding:14px 14px 14px 43px; outline:none; }
+    input:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(13,124,100,.10); }
+    .search-btn,.upload-btn { border:0; border-radius:12px; background:var(--green); color:#fff; padding:0 22px; min-height:50px; cursor:pointer; font-weight:800; }
+    .upload-btn { background:var(--navy); }
+    .suggestions { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin-top:12px; color:var(--muted); font-size:13px; }
+    .suggestion { border:1px solid var(--line); background:#fff; color:#4d6660; border-radius:20px; padding:6px 11px; cursor:pointer; }
+    #status { min-height:20px; margin-top:10px; color:var(--muted); font-size:13px; }
+    .preview { display:none; align-items:center; gap:10px; margin-top:10px; background:var(--mint); border-radius:10px; padding:8px; }
+    .preview img { width:44px; height:44px; object-fit:cover; border-radius:8px; }
+    .preview span { flex:1; font-size:13px; }
+    .preview button { border:0; background:transparent; color:var(--red); cursor:pointer; }
+    #result { margin-top:22px; }
+    .result-card { background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:var(--shadow); }
+    .result-top { padding:24px; display:flex; justify-content:space-between; gap:20px; border-bottom:1px solid var(--line); }
+    .result-top h2 { margin:0 0 4px; font:800 32px "Manrope",sans-serif; color:var(--navy); }
+    .meta { color:var(--muted); }
+    .category { margin-top:7px; color:#5d746d; }
+    .pill { background:var(--mint); color:var(--green); border-radius:30px; padding:8px 12px; height:max-content; font-size:12px; font-weight:800; white-space:nowrap; }
+    .formula { margin:16px 24px 0; background:var(--mint); border-radius:14px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; }
+    .formula-label { color:var(--muted); font-size:12px; }
+    .formula-value { color:var(--green); font:800 28px "Manrope",sans-serif; }
+    .result-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; padding:16px 24px 24px; }
+    .section { border:1px solid var(--line); border-radius:14px; padding:16px; }
+    .section h3 { margin:0 0 9px; font-size:15px; }
+    .section ul { margin:0; padding-left:18px; color:#526963; font-size:14px; }
+    .section li { margin:5px 0; }
+    .section.good h3 { color:var(--green); }
+    .section.warn { grid-column:span 3; background:#fff8ea; border-color:#f0d4a6; }
+    .section.warn h3 { color:#9a681e; }
+    .notfound { background:#fff; border:1px solid var(--line); border-radius:16px; padding:28px; text-align:center; color:var(--muted); }
+    .spinner { display:inline-block; width:14px; height:14px; border:2px solid #cfddd7; border-top-color:var(--green); border-radius:50%; animation:spin .8s linear infinite; vertical-align:-3px; margin-right:7px; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .photo-note { margin:10px 0 0; color:var(--muted); font-size:12px; line-height:1.5; }
+    .disclaimer { margin-top:20px; color:var(--muted); font-size:12px; text-align:center; line-height:1.6; }
+    @media(max-width:850px) {
+      .hero { grid-template-columns:1fr; } .hero-art { display:none; } h1 { font-size:40px; }
+      .result-grid { grid-template-columns:1fr; } .section.warn { grid-column:auto; }
+    }
+    @media(max-width:600px) {
+      .navlinks a { display:none; } main,.nav { width:min(100% - 28px,1180px); } main { padding:24px 0 40px; }
+      h1 { font-size:34px; letter-spacing:-1px; } .lead { font-size:15px; }
+      .search-row { flex-wrap:wrap; } .search-wrap { flex-basis:100%; } .search-btn,.upload-btn { flex:1; }
+      .result-top { flex-direction:column; padding:20px; } .result-top h2 { font-size:27px; }
+      .formula { margin:12px 14px 0; gap:10px; flex-wrap:wrap; }
+      .result-grid { padding:14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <div class="brand"><div class="brand-mark">+</div>MediGuide</div>
+      <div class="navlinks"><a href="#search">Medicine search</a><a href="#safety">Safety guide</a><a class="secure" href="#search">Virtual consultation</a></div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Trusted medicine information</div>
+        <h1>Know your medicine before you take it.</h1>
+        <p class="lead">Search a medicine name to view general uses, safety information and key details. Your search stays on this device.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb"></div>
+        <div class="phone">
+          <div class="phone-card"><div class="pill-icon">+</div></div>
+          <div class="phone-lines"><i></i><i></i><i></i></div>
+        </div>
+        <div class="badge"><b>Verified guide</b>Clear & practical</div>
+      </div>
+    </section>
+
+    <section class="search-panel" id="search">
+      <div class="tabs">
+        <button class="tab active" id="nameTab" type="button">Search by name</button>
+        <button class="tab" id="photoTab" type="button">Upload a photo</button>
+      </div>
+      <div class="search-row">
+        <div class="search-wrap"><span>⌕</span><input id="query" type="text" placeholder="Enter medicine name..." aria-label="Medicine name"></div>
+        <button class="search-btn" id="searchBtn" type="button">Search medicine</button>
+        <label class="upload-btn" id="uploadLabel" style="display:none;align-items:center;justify-content:center">Choose photo<input id="file" type="file" accept="image/*" hidden></label>
+      </div>
+      <div class="preview" id="preview"><img id="previewImg" alt=""><span id="fileName"></span><button id="removeFile" type="button">Remove</button></div>
+      <div class="suggestions">Popular: <button class="suggestion" type="button">Paracetamol</button><button class="suggestion" type="button">Ibuprofen</button><button class="suggestion" type="button">Cetirizine</button><button class="suggestion" type="button">Omeprazole</button></div>
+      <p class="photo-note">Photo lookup matches a medicine name in the file name only. The image is not uploaded or analyzed.</p>
+      <div id="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="result"></section>
+    <p class="disclaimer" id="safety">MediGuide provides general educational information only and does not replace a doctor or pharmacist. It is not a diagnosis or prescription. Ask a healthcare professional before use, especially for children, pregnancy or existing medical conditions.</p>
+  </main>
+
+  <script>
+    const result = document.querySelector("#result");
+    const status = document.querySelector("#status");
+    const query = document.querySelector("#query");
+    const fileInput = document.querySelector("#file");
+    let selectedFile = null;
+    let previewUrl = null;
+    let medicineDataPromise;
+
+    function elements(type, cls, text) {
+      const el = document.createElement(type);
+      if (cls) el.className = cls;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function setMode(mode) {
+      const photo = mode === "photo";
+      document.querySelector("#nameTab").classList.toggle("active", !photo);
+      document.querySelector("#photoTab").classList.toggle("active", photo);
+      document.querySelector(".search-wrap").style.display = photo ? "none" : "block";
+      document.querySelector(".search-btn").style.display = photo ? "none" : "block";
+      document.querySelector("#uploadLabel").style.display = photo ? "flex" : "none";
+    }
+
+    function loadMedicineData() {
+      if (!medicineDataPromise) {
+        medicineDataPromise = fetch("medicines.json")
+          .then(response => {
+            if (!response.ok) throw new Error("Medicine data could not be loaded.");
+            return response.json();
+          })
+          .catch(error => {
+            medicineDataPromise = null;
+            throw error;
+          });
+      }
+      return medicineDataPromise;
+    }
+
+    function findMedicine(term, data) {
+      const key = String(term).toLowerCase().replace(/[^a-z]/g, "");
+      return data.medicines[data.aliases[key] || key];
+    }
+
+    function formatFormula(text) {
+      const el = elements("span", "formula-value");
+      String(text || "Not available").split(/(\d+)/).forEach((part, i) => {
+        if (!part) return;
+        if (i % 2) el.append(elements("sub", "", part));
+        else el.append(document.createTextNode(part));
+      });
+      return el;
+    }
+
+    function makeList(items) {
+      const ul = elements("ul");
+      (items || []).forEach(item => ul.append(elements("li", "", item)));
+      return ul;
+    }
+
+    function render(data) {
+      if (!data || !data.valid) {
+        result.replaceChildren(elements("div", "notfound", data?.message || "No matching medicine found. Try another name."));
+        return;
+      }
+      const card = elements("article", "result-card");
+      const top = elements("div", "result-top");
+      const title = elements("div");
+      title.append(elements("h2", "", data.name), elements("div", "meta", data.generic || ""));
+      title.append(elements("div", "category", data.category || ""));
+      top.append(title, elements("span", "pill", data.rx || "General information"));
+
+      const formula = elements("div", "formula");
+      const formulaLeft = elements("div");
+      formulaLeft.append(elements("div", "formula-label", "Molecular formula"), formatFormula(data.formula));
+      formula.append(formulaLeft, elements("span", "meta", data.formulaNote || ""));
+
+      const grid = elements("div", "result-grid");
+      const uses = elements("div", "section good");
+      uses.append(elements("h3", "", "What it is used for"), makeList(data.uses));
+      const benefits = elements("div", "section good");
+      benefits.append(elements("h3", "", "Advantages"), makeList(data.advantages));
+      const risks = elements("div", "section");
+      risks.style.borderColor = "#ecc3bd";
+      risks.append(elements("h3", "", "Disadvantages & side effects"), makeList(data.disadvantages));
+      const warning = elements("div", "section warn");
+      warning.append(elements("h3", "", "Important safety information"), makeList(data.warnings));
+
+      grid.append(uses, benefits, risks, warning);
+      card.append(top, formula, grid);
+      result.replaceChildren(card);
+      card.scrollIntoView({ behavior:"smooth", block:"start" });
+    }
+
+    async function search() {
+      const term = query.value.trim();
+      if (!term) { status.textContent = "Please enter a medicine name."; query.focus(); return; }
+      status.innerHTML = '<span class="spinner"></span>Searching medicine information...';
+      try {
+        const data = await loadMedicineData();
+        const medicine = findMedicine(term, data);
+        render(medicine || { valid:false, message:"No matching medicine found. Try another name." });
+        status.textContent = "";
+      } catch (error) {
+        status.textContent = "Medicine information could not be loaded. Check your connection and try again.";
+      }
+    }
+
+    async function uploadPhoto() {
+      if (!selectedFile) return;
+      try {
+        const data = await loadMedicineData();
+        const terms = Object.keys(data.medicines).concat(Object.keys(data.aliases)).sort((a, b) => b.length - a.length);
+        const filename = selectedFile.name.toLowerCase().replace(/[^a-z]/g, "");
+        const match = terms.find(term => filename.includes(term));
+        const medicine = match ? findMedicine(match, data) : null;
+        render(medicine || { valid:false, message:"No medicine name found in this file name. Search by medicine name instead." });
+        status.textContent = medicine ? "Matched from the file name. The image itself was not analyzed." : "For privacy, photo lookup does not upload or analyze image contents.";
+      } catch (error) {
+        status.textContent = "Medicine information could not be loaded. Check your connection and try again.";
+      }
+    }
+
+    document.querySelector("#nameTab").onclick = () => setMode("name");
+    document.querySelector("#photoTab").onclick = () => setMode("photo");
+    document.querySelector("#searchBtn").onclick = search;
+    query.addEventListener("keydown", event => { if (event.key === "Enter") search(); });
+    document.querySelectorAll(".suggestion").forEach(button => button.onclick = () => { setMode("name"); query.value = button.textContent; search(); });
+    fileInput.onchange = event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      selectedFile = file;
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(file);
+      document.querySelector("#previewImg").src = previewUrl;
+      document.querySelector("#fileName").textContent = file.name;
+      document.querySelector("#preview").style.display = "flex";
+      uploadPhoto();
+    };
+    document.querySelector("#removeFile").onclick = () => {
+      selectedFile = null; fileInput.value = "";
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = null;
+      document.querySelector("#previewImg").removeAttribute("src");
+      document.querySelector("#preview").style.display = "none";
+      result.replaceChildren();
+      status.textContent = "";
+    };
+  </script>
+</body>
+</html>

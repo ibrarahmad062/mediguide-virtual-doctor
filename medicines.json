@@ -1,0 +1,82 @@
+{
+  "aliases": {
+    "panadol": "paracetamol",
+    "calpol": "paracetamol",
+    "acetaminophen": "paracetamol",
+    "brufen": "ibuprofen",
+    "advil": "ibuprofen",
+    "nurofen": "ibuprofen",
+    "zyrtec": "cetirizine",
+    "cetzine": "cetirizine",
+    "losec": "omeprazole",
+    "prilosec": "omeprazole",
+    "amoxil": "amoxicillin"
+  },
+  "medicines": {
+    "paracetamol": {
+      "valid": true,
+      "name": "Paracetamol",
+      "generic": "Acetaminophen",
+      "category": "Pain reliever and fever reducer",
+      "rx": "Over the counter",
+      "formula": "C8H9NO2",
+      "formulaNote": "Molecular weight about 151 g/mol",
+      "uses": ["Mild to moderate pain", "Headache and toothache", "Fever and flu symptoms"],
+      "advantages": ["Gentle on the stomach", "Low-cost and widely available", "Suitable for many age groups with guidance"],
+      "disadvantages": ["Overdose can cause serious liver damage", "Does not reduce inflammation", "Rare allergic skin reactions"],
+      "warnings": ["Do not combine with other products containing paracetamol", "Ask a doctor before use with liver disease or regular alcohol use"]
+    },
+    "ibuprofen": {
+      "valid": true,
+      "name": "Ibuprofen",
+      "generic": "Brands: Brufen, Advil, Nurofen",
+      "category": "NSAID pain reliever and anti-inflammatory",
+      "rx": "Over the counter",
+      "formula": "C13H18O2",
+      "formulaNote": "Molecular weight about 206 g/mol",
+      "uses": ["Pain and menstrual cramps", "Fever", "Inflammation and joint pain"],
+      "advantages": ["Reduces inflammation as well as pain", "Fast acting", "Useful for muscle and joint pain"],
+      "disadvantages": ["May irritate the stomach or cause ulcers", "Can raise blood pressure", "May affect kidney function"],
+      "warnings": ["Take only as directed and preferably with food", "Avoid with aspirin or other NSAIDs unless advised", "Ask a doctor if you have heart, kidney or stomach conditions"]
+    },
+    "cetirizine": {
+      "valid": true,
+      "name": "Cetirizine",
+      "generic": "Brands: Zyrtec, Cetzine",
+      "category": "Non-drowsy antihistamine",
+      "rx": "Over the counter",
+      "formula": "C21H25ClN2O3",
+      "formulaNote": "Molecular weight about 389 g/mol",
+      "uses": ["Hay fever and seasonal allergies", "Sneezing and runny nose", "Itchy skin and hives"],
+      "advantages": ["Usually taken once daily", "Long-lasting allergy relief", "Less drowsy than older antihistamines"],
+      "disadvantages": ["Can cause drowsiness in some people", "Dry mouth or headache", "May need dose adjustment in kidney disease"],
+      "warnings": ["Be careful before driving until you know its effects", "Ask a doctor before use during pregnancy or for young children"]
+    },
+    "omeprazole": {
+      "valid": true,
+      "name": "Omeprazole",
+      "generic": "Brands: Losec, Prilosec",
+      "category": "Proton pump inhibitor",
+      "rx": "Prescription or over the counter",
+      "formula": "C17H19N3O3S",
+      "formulaNote": "Molecular weight about 345 g/mol",
+      "uses": ["Acid reflux and heartburn", "Stomach and duodenal ulcers", "Long-term acid-related conditions"],
+      "advantages": ["Strong, long-lasting acid reduction", "Helps ulcers heal", "Usually taken once daily"],
+      "disadvantages": ["Headache or nausea", "May affect nutrient absorption", "Long-term use requires medical review"],
+      "warnings": ["Use for the shortest effective period", "Seek help for bleeding, weight loss or trouble swallowing", "Ask a doctor before use during pregnancy"]
+    },
+    "amoxicillin": {
+      "valid": true,
+      "name": "Amoxicillin",
+      "generic": "Penicillin antibiotic",
+      "category": "Antibiotic",
+      "rx": "Prescription only",
+      "formula": "C16H19N3O5S",
+      "formulaNote": "Molecular weight about 365 g/mol",
+      "uses": ["Certain bacterial ear, throat and sinus infections", "Urinary tract infections", "Some chest infections"],
+      "advantages": ["Effective against many bacteria", "Available in several forms", "Widely used in bacterial infections"],
+      "disadvantages": ["May cause diarrhea or rash", "Can trigger severe allergic reactions", "Not effective against viruses"],
+      "warnings": ["Complete only a doctor's prescribed course", "Do not use if allergic to penicillin", "Seek urgent help for facial swelling or breathing difficulty"]
+    }
+  }
+}
