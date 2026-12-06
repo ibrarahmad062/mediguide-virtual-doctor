@@ -1,6 +1,6 @@
 # MediGuide
 
-MediGuide is a responsive medicine information guide that works on desktop and mobile browsers. Use the English/Urdu toggle to change the interface and medicine guidance; Urdu uses a right-to-left layout. Search checks the bundled `medicines.json` guide first. For names without a detailed local entry, the search is sent to the `/api/search` backend, which looks up US drug labels through openFDA. The online database may not cover every medicine or country. Photo lookup only checks whether a supported medicine name appears in the image filename; it does not perform OCR or upload the image.
+MediGuide is a responsive medicine information guide that works on desktop and mobile browsers. Use the English/Urdu toggle to change the interface and medicine guidance; Urdu uses a right-to-left layout. Search checks the bundled `medicines.json` guide first. For names without a detailed local entry, the search is sent to the `/api/search` backend, which looks up US drug labels through openFDA. The online database may not cover every medicine or country. Photo lookup uses Tesseract.js to read printed medicine-package text in the browser; the first scan downloads the OCR engine and English model, but the image itself is not uploaded. OCR may be inaccurate, so confirm the medicine and strength with a pharmacist.
 
 ## Run locally
 

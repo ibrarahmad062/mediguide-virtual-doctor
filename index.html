@@ -175,6 +175,8 @@
     let selectedFile = null;
     let previewUrl = null;
     let medicineDataPromise;
+    let ocrLibraryPromise;
+    let photoSearchRequestId = 0;
     let currentLanguage = "en";
     let lastResult = null;
     let currentStatus = "";
@@ -187,16 +189,17 @@
         verified:"Verified guide", practical:"Clear & practical", searchByName:"Search by name",
         uploadPhoto:"Upload a photo", placeholder:"Enter medicine name...", medicineName:"Medicine name",
         searchMedicine:"Search medicine", choosePhoto:"Choose photo", remove:"Remove", popular:"Popular:",
-        photoNote:"Photo lookup matches a medicine name in the file name only. The image is not uploaded or analyzed.",
+        photoNote:"Choose a clear, close-up photo of medicine packaging. Text is read on this device; the image is not uploaded. Confirm the result with a pharmacist.",
         disclaimer:"MediGuide provides general educational information only and does not replace a doctor or pharmacist. It is not a diagnosis or prescription. Ask a healthcare professional before use, especially for children, pregnancy or existing medical conditions.",
         formula:"Molecular formula", uses:"What it is used for", advantages:"Advantages",
         disadvantages:"Disadvantages & side effects", warnings:"Important safety information",
         general:"General information", empty:"Please enter a medicine name.",
         notFound:"No matching medicine found. Try another name.",
         loadError:"Medicine information could not be loaded. Check your connection and try again.",
-        filenameNotFound:"No medicine name found in this file name. Search by medicine name instead.",
-        photoMatched:"Matched from the file name. The image itself was not analyzed.",
-        photoPrivate:"For privacy, photo lookup does not upload or analyze image contents.",
+        photoNotFound:"No medicine in the guide matched the photo text. Try a clear photo of the printed label or search by name.",
+        photoMatched:"Text from the package matched a guide entry. Confirm the medicine and strength with a pharmacist.",
+        photoReading:"Reading photo text on this device...",
+        photoReadError:"Could not read the photo. Try a clear, well-lit picture of printed packaging, or search by name.",
         photoAlt:"Selected medicine photo", language:"Language", searching:"Searching medicine information..."
       },
       ur: {
@@ -206,16 +209,17 @@
         verified:"مستند رہنمائی", practical:"واضح اور آسان", searchByName:"نام سے تلاش کریں",
         uploadPhoto:"تصویر منتخب کریں", placeholder:"دوا کا نام لکھیں...", medicineName:"دوا کا نام",
         searchMedicine:"دوا تلاش کریں", choosePhoto:"تصویر چنیں", remove:"ہٹائیں", popular:"عام ادویات:",
-        photoNote:"تصویر کی تلاش صرف فائل کے نام میں دوا کا نام دیکھتی ہے۔ تصویر اپ لوڈ یا اسکین نہیں ہوتی۔",
+        photoNote:"دوا کے پیکٹ کی صاف اور قریب سے تصویر لیں۔ متن اسی ڈیوائس پر پڑھا جائے گا؛ تصویر اپ لوڈ نہیں ہوگی۔ نتیجے کی فارماسسٹ سے تصدیق کریں۔",
         disclaimer:"MediGuide صرف عام تعلیمی معلومات فراہم کرتا ہے، یہ ڈاکٹر یا فارماسسٹ کا متبادل نہیں۔ یہ تشخیص یا نسخہ نہیں ہے۔ استعمال سے پہلے طبی ماہر سے مشورہ کریں، خصوصاً بچوں، حمل یا کسی بیماری کی صورت میں۔",
         formula:"کیمیائی فارمولا", uses:"یہ دوا کن کاموں کے لیے ہے", advantages:"فوائد",
         disadvantages:"نقصانات اور مضر اثرات", warnings:"اہم حفاظتی معلومات",
         general:"عام معلومات", empty:"براہِ کرم دوا کا نام لکھیں۔",
         notFound:"یہ دوا نہیں ملی۔ کوئی دوسرا نام تلاش کریں۔",
         loadError:"دوا کی معلومات لوڈ نہیں ہو سکیں۔ انٹرنیٹ چیک کرکے دوبارہ کوشش کریں۔",
-        filenameNotFound:"فائل کے نام میں دوا کا نام نہیں ملا۔ اس کے بجائے دوا کا نام تلاش کریں۔",
-        photoMatched:"فائل کے نام سے دوا کا نام ملا۔ تصویر کو اسکین نہیں کیا گیا۔",
-        photoPrivate:"آپ کی رازداری کے لیے تصویر اپ لوڈ یا اسکین نہیں کی جاتی۔",
+        photoNotFound:"تصویر کے متن سے گائیڈ میں دوا نہیں ملی۔ واضح لیبل کی تصویر لیں یا نام سے تلاش کریں۔",
+        photoMatched:"پیکٹ کے متن سے گائیڈ میں دوا ملی۔ دوا اور اس کی طاقت کی فارماسسٹ سے تصدیق کریں۔",
+        photoReading:"تصویر کا متن اسی ڈیوائس پر پڑھا جا رہا ہے...",
+        photoReadError:"تصویر سے متن نہیں پڑھا جا سکا۔ اچھی روشنی میں واضح پیکٹ کی تصویر لیں یا نام سے تلاش کریں۔",
         photoAlt:"منتخب دوا کی تصویر", language:"زبان", searching:"دوا کی معلومات تلاش کی جا رہی ہیں..."
       }
     };
@@ -330,6 +334,41 @@
       return medicineDataPromise;
     }
 
+    function loadOcrLibrary() {
+      if (window.Tesseract) return Promise.resolve(window.Tesseract);
+      if (!ocrLibraryPromise) {
+        ocrLibraryPromise = new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+          script.async = true;
+          script.onload = () => {
+            if (window.Tesseract && typeof window.Tesseract.createWorker === "function") {
+              resolve(window.Tesseract);
+            } else {
+              reject(new Error("Photo text reader did not load correctly."));
+            }
+          };
+          script.onerror = () => reject(new Error("Photo text reader could not be downloaded."));
+          document.head.append(script);
+        }).catch(error => {
+          ocrLibraryPromise = null;
+          throw error;
+        });
+      }
+      return ocrLibraryPromise;
+    }
+
+    async function recognizePhotoText(file) {
+      const tesseract = await loadOcrLibrary();
+      const worker = await tesseract.createWorker("eng");
+      try {
+        const { data } = await worker.recognize(file);
+        return data.text || "";
+      } finally {
+        await worker.terminate();
+      }
+    }
+
     function findMedicine(term, data) {
       const key = String(term).toLowerCase()
         .replace(/\d+\s*(?:mg|mcg|g|ml|tablets?|capsules?|syrups?|solutions?)?/g, "")
@@ -362,6 +401,31 @@
         if (partialName) return makeCuratedResult(partialName);
       }
       return null;
+    }
+
+    function findMedicineInText(text, data) {
+      const normalize = value => String(value).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+      const searchableText = " " + normalize(text) + " ";
+      const candidates = [
+        ...Object.keys(data.aliases).map(name => ({
+          name,
+          medicine: data.medicines[data.aliases[name]]
+        })),
+        ...Object.entries(data.medicines).map(([key, medicine]) => ({
+          name: medicine.name || key,
+          medicine
+        })),
+        ...(data.curatedNames || []).map(name => ({
+          name,
+          medicine: makeCuratedResult(name)
+        }))
+      ].filter(candidate => candidate.medicine)
+        .map(candidate => ({ ...candidate, normalized: normalize(candidate.name) }))
+        .filter(candidate => candidate.normalized.length >= 4)
+        .sort((first, second) => second.normalized.length - first.normalized.length);
+
+      const match = candidates.find(candidate => searchableText.includes(" " + candidate.normalized + " "));
+      return match ? match.medicine : null;
     }
 
     function makeCuratedResult(name) {
@@ -498,18 +562,22 @@
     }
 
     async function uploadPhoto() {
-      if (!selectedFile) return;
+      const file = selectedFile;
+      if (!file) return;
+      const requestId = ++photoSearchRequestId;
+      setStatus("photoReading");
       try {
         const data = await loadMedicineData();
-        const terms = Object.keys(data.medicines).concat(Object.keys(data.aliases)).sort((a, b) => b.length - a.length);
-        const filename = selectedFile.name.toLowerCase().replace(/[^a-z]/g, "");
-        const match = terms.find(term => filename.includes(term));
-        const medicineKey = match ? data.aliases[match] || match : null;
-        const medicine = medicineKey ? data.medicines[medicineKey] : null;
-        render(medicine ? { ...medicine, medicineKey } : { valid:false, messageKey:"filenameNotFound" });
-        setStatus(medicine ? "photoMatched" : "photoPrivate");
+        const text = await recognizePhotoText(file);
+        if (requestId !== photoSearchRequestId) return;
+        const medicine = findMedicineInText(text, data) || findMedicine(file.name, data);
+        const medicineKey = medicine
+          ? Object.keys(data.medicines).find(key => data.medicines[key] === medicine)
+          : null;
+        render(medicine ? { ...medicine, medicineKey } : { valid:false, messageKey:"photoNotFound" });
+        setStatus(medicine ? "photoMatched" : "");
       } catch (error) {
-        setStatus("loadError");
+        if (requestId === photoSearchRequestId) setStatus("photoReadError");
       }
     }
 
@@ -533,6 +601,7 @@
       uploadPhoto();
     };
     document.querySelector("#removeFile").onclick = () => {
+      photoSearchRequestId += 1;
       selectedFile = null; fileInput.value = "";
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       previewUrl = null;
